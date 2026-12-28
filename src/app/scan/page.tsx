@@ -137,19 +137,24 @@ export default function ScanPage() {
                         {/* Divider */}
                         <div className="mx-5 h-px bg-white/[0.06]" />
 
-                        {/* Android — coming soon */}
-                        <div className="flex items-center gap-4 px-5 py-3.5 opacity-50">
-                            <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center flex-shrink-0">
-                                <svg className="w-5 h-5 text-white/50" viewBox="0 0 24 24" fill="currentColor">
+                        {/* Android — tappable */}
+                        <Link
+                            href="https://play.google.com/store/apps/details?id=com.phantomtrack.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex items-center gap-4 px-5 py-4 active:scale-[0.98] transition-all duration-200 hover:bg-white/[0.04]"
+                        >
+                            <div className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                                <svg className="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M17.523 15.341a.836.836 0 0 1-.836-.835.836.836 0 0 1 .836-.836.836.836 0 0 1 .835.836.836.836 0 0 1-.835.835m-11.046 0a.836.836 0 0 1-.835-.835.836.836 0 0 1 .835-.836.836.836 0 0 1 .836.836.836.836 0 0 1-.836.835M17.7 10.08l1.674-2.899a.348.348 0 0 0-.127-.476.348.348 0 0 0-.476.127l-1.696 2.937A10.466 10.466 0 0 0 12 8.976c-1.47 0-2.868.3-4.075.793L6.229 6.832a.348.348 0 0 0-.476-.127.348.348 0 0 0-.127.476L7.3 10.08C4.95 11.374 3.353 13.722 3.353 16.4H20.647c0-2.678-1.598-5.026-3.947-6.32"/>
                                 </svg>
                             </div>
                             <div className="flex-1 text-left">
-                                <p className="text-white/60 font-semibold text-base leading-tight">Android</p>
-                                <p className="text-white/30 text-xs mt-0.5">Coming soon</p>
+                                <p className="text-white font-semibold text-base leading-tight">Download on Android</p>
+                                <p className="text-white/40 text-xs mt-0.5">Available on Google Play</p>
                             </div>
-                            <span className="text-[10px] font-semibold tracking-widest uppercase text-white/25 border border-white/10 rounded-full px-2 py-0.5">Soon</span>
-                        </div>
+                            <ChevronRight className="w-5 h-5 text-white/20 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                        </Link>
                     </div>
 
                     {/* Homepage */}

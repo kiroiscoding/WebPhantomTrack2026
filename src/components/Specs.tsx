@@ -201,7 +201,7 @@ export function Specs() {
                         {/* Downloads */}
                         <div className="flex items-center gap-2.5">
                             <Download className="w-4 h-4 text-primary" />
-                            <span className="text-sm text-white/50 font-medium">Free on iOS</span>
+                            <span className="text-sm text-white/50 font-medium">Free on iOS &amp; Android</span>
                         </div>
 
                         {/* Divider */}

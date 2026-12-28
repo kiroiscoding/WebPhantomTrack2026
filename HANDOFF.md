@@ -95,11 +95,11 @@ The homepage "Trusted by Ballers" section is `src/components/SocialProof.tsx`, b
 1. **Check the live site at phone widths.** The merge went live on 2026-11-16. The angled phones on `/app` still haven't been checked at around 375–430 px.
 2. **Account deletion page.** `/delete-account` (added 2026-11-15) is the URL Google Play asks for under Data safety → account deletion. Live since 2026-11-16. Two drafts are marked `TODO-LEGAL-REVIEW`: the 30-day window for emailed requests and how long deletion records are kept. The page lists what the app's `delete_account` function removes; update it if that function changes.
 3. **Android launch copy.**
-   - Google Play internal testing can start on 2026-10-22.
-   - Once the app is public on Play, update the iOS-only wording:
+   - The app is public on Google Play (confirmed 2026-12-28). The homepage, `/app` and `/scan` download buttons now link to the listing.
+   - Still to update, the iOS-only wording:
      - "free iOS app" in the `products/layout.tsx` and `app/layout.tsx` metadata;
      - "iOS app" in the privacy and terms text, and the iPhone-only settings line in Privacy.
-   - The Google Play buttons on `/invite` and `/add` are already on `main`. They point at the Play listing, which only works once the app is published.
+   - The Google Play buttons on `/invite` and `/add` are already on `main`. They point at the same listing.
 4. **Frame licensing.**
    - The iPhone frame is the Simulator's chrome.
    - For marketing, consider switching to Apple's official Product Bezels from developer.apple.com/design/resources.

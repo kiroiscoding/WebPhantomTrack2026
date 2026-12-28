@@ -27,6 +27,7 @@ import {
 import { Footer } from "@/components/Footer";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/phantom-track/id6758968140";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phantomtrack.app";
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 // Screenshot file names; PhoneFrame picks the iOS or Android set.
@@ -399,12 +400,20 @@ export default function AppPage() {
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
                             </Link>
                         </motion.div>
-                        <span className="inline-flex items-center gap-2 px-7 py-4 border border-white/10 text-white/40 rounded-full font-semibold text-base cursor-default">
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M17.523 15.341a.836.836 0 0 1-.836-.835.836.836 0 0 1 .836-.836.836.836 0 0 1 .835.836.836.836 0 0 1-.835.835m-11.046 0a.836.836 0 0 1-.835-.835.836.836 0 0 1 .835-.836.836.836 0 0 1 .836.836.836.836 0 0 1-.836.835M17.7 10.08l1.674-2.899a.348.348 0 0 0-.127-.476.348.348 0 0 0-.476.127l-1.696 2.937A10.466 10.466 0 0 0 12 8.976c-1.47 0-2.868.3-4.075.793L6.229 6.832a.348.348 0 0 0-.476-.127.348.348 0 0 0-.127.476L7.3 10.08C4.95 11.374 3.353 13.722 3.353 16.4H20.647c0-2.678-1.598-5.026-3.947-6.32" />
-                            </svg>
-                            Android — Coming Soon
-                        </span>
+                        <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                            <Link
+                                href={PLAY_STORE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-white text-black rounded-full font-bold text-base hover:shadow-[0_0_50px_rgba(168,85,247,0.5)] transition-shadow duration-300"
+                            >
+                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.523 15.341a.836.836 0 0 1-.836-.835.836.836 0 0 1 .836-.836.836.836 0 0 1 .835.836.836.836 0 0 1-.835.835m-11.046 0a.836.836 0 0 1-.835-.835.836.836 0 0 1 .835-.836.836.836 0 0 1 .836.836.836.836 0 0 1-.836.835M17.7 10.08l1.674-2.899a.348.348 0 0 0-.127-.476.348.348 0 0 0-.476.127l-1.696 2.937A10.466 10.466 0 0 0 12 8.976c-1.47 0-2.868.3-4.075.793L6.229 6.832a.348.348 0 0 0-.476-.127.348.348 0 0 0-.127.476L7.3 10.08C4.95 11.374 3.353 13.722 3.353 16.4H20.647c0-2.678-1.598-5.026-3.947-6.32" />
+                                </svg>
+                                Download for Android
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                            </Link>
+                        </motion.div>
                     </motion.div>
 
                     {/* Hero phone trio */}
@@ -626,9 +635,20 @@ export default function AppPage() {
                                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
                                         </Link>
                                     </motion.div>
-                                    <span className="inline-flex items-center gap-2 px-7 py-4 border border-white/10 text-white/35 rounded-full font-semibold text-sm">
-                                        Android — Coming Soon
-                                    </span>
+                                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                                        <Link
+                                            href={PLAY_STORE_URL}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group inline-flex items-center gap-2.5 px-8 py-4 bg-white text-black rounded-full font-bold text-base hover:shadow-[0_0_60px_rgba(168,85,247,0.5)] transition-shadow duration-300"
+                                        >
+                                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M17.523 15.341a.836.836 0 0 1-.836-.835.836.836 0 0 1 .836-.836.836.836 0 0 1 .835.836.836.836 0 0 1-.835.835m-11.046 0a.836.836 0 0 1-.835-.835.836.836 0 0 1 .835-.836.836.836 0 0 1 .836.836.836.836 0 0 1-.836.835M17.7 10.08l1.674-2.899a.348.348 0 0 0-.127-.476.348.348 0 0 0-.476.127l-1.696 2.937A10.466 10.466 0 0 0 12 8.976c-1.47 0-2.868.3-4.075.793L6.229 6.832a.348.348 0 0 0-.476-.127.348.348 0 0 0-.127.476L7.3 10.08C4.95 11.374 3.353 13.722 3.353 16.4H20.647c0-2.678-1.598-5.026-3.947-6.32" />
+                                            </svg>
+                                            Download for Android
+                                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                                        </Link>
+                                    </motion.div>
                                 </motion.div>
                             </div>
                         </div>
