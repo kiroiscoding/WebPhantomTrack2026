@@ -351,7 +351,7 @@ export default function AppPage() {
                             animate={{ scale: [1, 1.6, 1], opacity: [1, 0.4, 1] }}
                             transition={{ duration: 2, repeat: Infinity }}
                         />
-                        Now on the App Store
+                        Now on iOS &amp; Android
                     </motion.div>
 
                     {/* Title word-by-word */}

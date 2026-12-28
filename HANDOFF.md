@@ -96,9 +96,8 @@ The homepage "Trusted by Ballers" section is `src/components/SocialProof.tsx`, b
 2. **Account deletion page.** `/delete-account` (added 2026-11-15) is the URL Google Play asks for under Data safety → account deletion. Live since 2026-11-16. Two drafts are marked `TODO-LEGAL-REVIEW`: the 30-day window for emailed requests and how long deletion records are kept. The page lists what the app's `delete_account` function removes; update it if that function changes.
 3. **Android launch copy.**
    - The app is public on Google Play (confirmed 2026-12-28). The homepage, `/app` and `/scan` download buttons now link to the listing.
-   - Still to update, the iOS-only wording:
-     - "free iOS app" in the `products/layout.tsx` and `app/layout.tsx` metadata;
-     - "iOS app" in the privacy and terms text, and the iPhone-only settings line in Privacy.
+   - The iOS-only wording is updated in the metadata, structured data, privacy and terms.
+   - On `/invite` and `/add`, Android visitors inside in-app browsers (Instagram, TikTok and so on) get Chrome steps and the Play link.
    - The Google Play buttons on `/invite` and `/add` are already on `main`. They point at the same listing.
 4. **Frame licensing.**
    - The iPhone frame is the Simulator's chrome.

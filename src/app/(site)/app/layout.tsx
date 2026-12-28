@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://phantom-track.com";
 const APP_STORE_URL = "https://apps.apple.com/us/app/phantom-track/id6758968140";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.phantomtrack.app";
 
 export const metadata: Metadata = {
-  title: "iOS App — Stats, Heatmaps & AI Coach",
+  title: "iOS & Android App — Stats, Heatmaps & AI Coach",
   description:
-    "Download the Phantom Track iOS app. Track sprint speed, distance, and 3D field heatmaps, then get AI-powered coaching after every session. Free on the App Store.",
+    "Download the Phantom Track app for iOS and Android. Track sprint speed, distance, and 3D field heatmaps, then get AI-powered coaching after every session. Free on the App Store and Google Play.",
   alternates: { canonical: "/app" },
   openGraph: {
     type: "website",
     url: "/app",
-    title: "Phantom Track iOS App — Your Game. Your Data.",
+    title: "Phantom Track for iOS & Android — Your Game. Your Data.",
     description:
-      "Real-time performance tracking, AI-powered coaching, and social leaderboards — all in your pocket. Free on the App Store.",
+      "Real-time performance tracking, AI-powered coaching, and social leaderboards — all in your pocket. Free on the App Store and Google Play.",
     images: [{ url: "/app/new-screenshots/home.png", alt: "Phantom Track app home screen" }],
   },
 };
@@ -25,10 +26,10 @@ const appSchema = {
   "@type": "MobileApplication",
   name: "Phantom Track",
   applicationCategory: "SportsApplication",
-  operatingSystem: "iOS",
+  operatingSystem: "iOS, Android",
   url: `${SITE_URL}/app`,
-  downloadUrl: APP_STORE_URL,
-  installUrl: APP_STORE_URL,
+  downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
+  installUrl: [APP_STORE_URL, PLAY_STORE_URL],
   description:
     "Phantom Track turns your training data into your competitive edge — real-time session stats, 3D field heatmaps, sprint maps, AI coaching, and social leaderboards for soccer and field-sport athletes.",
   publisher: { "@type": "Organization", name: "Phantom Track" },

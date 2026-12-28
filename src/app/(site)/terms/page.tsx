@@ -4,19 +4,19 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms governing your use of the Phantom Track website, iOS app, and hardware purchases. Read our full terms of service before you buy or download.",
+    "The terms governing your use of the Phantom Track website, iOS and Android apps, and hardware purchases. Read our full terms of service before you buy or download.",
   alternates: { canonical: "/terms" },
   openGraph: {
     type: "website",
     url: "/terms",
     title: "Terms of Service | Phantom Track",
-    description: "The terms governing your use of the Phantom Track website, iOS app, and hardware purchases. Read our full terms of service before you buy or download.",
+    description: "The terms governing your use of the Phantom Track website, iOS and Android apps, and hardware purchases. Read our full terms of service before you buy or download.",
     images: [{ url: "/Device_Web.png", width: 1200, height: 630, alt: "Phantom Track performance hardware" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service | Phantom Track",
-    description: "The terms governing your use of the Phantom Track website, iOS app, and hardware purchases. Read our full terms of service before you buy or download.",
+    description: "The terms governing your use of the Phantom Track website, iOS and Android apps, and hardware purchases. Read our full terms of service before you buy or download.",
     images: ["/Device_Web.png"],
   },
 };

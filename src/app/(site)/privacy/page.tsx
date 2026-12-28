@@ -4,19 +4,19 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Phantom Track collects, uses, and protects your data across our website and iOS app. Read our full privacy commitment to athletes and customers.",
+    "How Phantom Track collects, uses, and protects your data across our website and iOS and Android apps. Read our full privacy commitment to athletes and customers.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     type: "website",
     url: "/privacy",
     title: "Privacy Policy | Phantom Track",
-    description: "How Phantom Track collects, uses, and protects your data across our website and iOS app. Read our full privacy commitment to athletes and customers.",
+    description: "How Phantom Track collects, uses, and protects your data across our website and iOS and Android apps. Read our full privacy commitment to athletes and customers.",
     images: [{ url: "/Device_Web.png", width: 1200, height: 630, alt: "Phantom Track performance hardware" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy | Phantom Track",
-    description: "How Phantom Track collects, uses, and protects your data across our website and iOS app. Read our full privacy commitment to athletes and customers.",
+    description: "How Phantom Track collects, uses, and protects your data across our website and iOS and Android apps. Read our full privacy commitment to athletes and customers.",
     images: ["/Device_Web.png"],
   },
 };
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
             <Section title="Location data">
               <div className="text-white/70 space-y-3">
                 <p>When you record a session, the Phantom Track tracker and app collect precise location (GPS) data for that session. We use it to calculate your distance, speed, sprints and heatmaps, and it is stored with your account.</p>
-                <p>You can turn off location access for the app in your iPhone&apos;s Settings at any time. Session tracking will not work without it.</p>
+                <p>You can turn off location access for the app in your phone&apos;s Settings at any time. Session tracking will not work without it.</p>
               </div>
             </Section>
 
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
             </Section>
 
             <div className="pt-2 text-xs text-white/40 font-mono uppercase tracking-wider">
-              Last updated: October 17, 2026
+              Last updated: December 28, 2026
             </div>
           </div>
         </div>

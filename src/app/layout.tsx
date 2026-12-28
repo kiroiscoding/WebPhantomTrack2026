@@ -6,7 +6,7 @@ import "./globals.css";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://phantom-track.com";
 const SITE_NAME = "Phantom Track";
 const SITE_DESCRIPTION =
-  "Phantom Track is a GPS performance tracker for soccer players. Wear the tracker in the Phantom Vest to record distance, top speed and sprints, then see a 3D heatmap of every session in the free iOS app. Vest + tracker for $120.";
+  "Phantom Track is a GPS performance tracker for soccer players. Wear the tracker in the Phantom Vest to record distance, top speed and sprints, then see a 3D heatmap of every session in the free iOS and Android app. Vest + tracker for $120.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

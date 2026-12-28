@@ -52,12 +52,18 @@ async function copyToClipboard(text: string): Promise<boolean> {
     } catch { return false; }
 }
 
+// Android visitors get Chrome and Google Play; everyone else gets Safari and the App Store.
+function isAndroidDevice(): boolean {
+    return typeof navigator !== "undefined" && /android/i.test(navigator.userAgent);
+}
+
 // ── Clipboard success card ───────────────────────────────────────────────────
 function CopiedCard({ displayUrl, onCopyAgain }: { displayUrl: string; onCopyAgain: () => void }) {
+    const isAndroid = isAndroidDevice();
     const steps = [
-        { icon: Globe,            label: "Open Safari on your iPhone" },
+        { icon: Globe,            label: isAndroid ? "Open Chrome on your phone" : "Open Safari on your iPhone" },
         { icon: ClipboardPaste,   label: "Paste in the address bar" },
-        { icon: Zap,              label: "Phantom Track opens automatically" },
+        { icon: Zap,              label: isAndroid ? "Tap Open in App" : "Phantom Track opens automatically" },
     ];
 
     return (
@@ -99,7 +105,7 @@ function CopiedCard({ displayUrl, onCopyAgain }: { displayUrl: string; onCopyAga
                 >
                     <p className="text-white font-bold text-lg tracking-tight">Link copied!</p>
                     <p className="text-white/45 text-sm text-center leading-snug">
-                        Now open Safari and paste
+                        Now open {isAndroid ? "Chrome" : "Safari"} and paste
                     </p>
                 </motion.div>
 
@@ -155,10 +161,11 @@ function CopiedCard({ displayUrl, onCopyAgain }: { displayUrl: string; onCopyAga
 
 // ── Clipboard failed card ────────────────────────────────────────────────────
 function CopyFailedCard({ displayUrl, onCopy, copying }: { displayUrl: string; onCopy: () => void; copying: boolean }) {
+    const isAndroid = isAndroidDevice();
     const steps = [
-        { icon: Globe,          label: "Open Safari on your iPhone" },
+        { icon: Globe,          label: isAndroid ? "Open Chrome on your phone" : "Open Safari on your iPhone" },
         { icon: ClipboardPaste, label: "Paste in the address bar" },
-        { icon: Zap,            label: "Phantom Track opens automatically" },
+        { icon: Zap,            label: isAndroid ? "Tap Open in App" : "Phantom Track opens automatically" },
     ];
 
     return (
@@ -170,7 +177,7 @@ function CopyFailedCard({ displayUrl, onCopy, copying }: { displayUrl: string; o
         >
             <div className="px-5 pt-5 pb-4 flex flex-col items-center gap-3">
                 <p className="text-white/60 text-sm text-center leading-snug">
-                    Copy this link, then open it in Safari
+                    Copy this link, then open it in {isAndroid ? "Chrome" : "Safari"}
                 </p>
 
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/10 w-full justify-center">
@@ -221,6 +228,7 @@ export default function AddClient() {
     const [webCtx] = useState<WebContext>(() =>
         typeof navigator === 'undefined' ? { isWebView: false, appName: '' } : detectWebContext()
     );
+    const isAndroid = isAndroidDevice();
     const [clipboardState, setClipboardState] = useState<"idle" | "copied" | "failed">("idle");
     const [copying, setCopying] = useState(false);
 
@@ -331,19 +339,25 @@ export default function AddClient() {
                             </AnimatePresence>
 
                             <Link
-                                href="https://apps.apple.com/us/app/phantom-track/id6758968140"
+                                href={isAndroid ? "https://play.google.com/store/apps/details?id=com.phantomtrack.app" : "https://apps.apple.com/us/app/phantom-track/id6758968140"}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm active:scale-[0.98] transition-all duration-200 hover:border-white/20 hover:bg-white/[0.09]"
                             >
                                 <div className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center flex-shrink-0">
-                                    <svg className="w-5 h-5 text-primary" viewBox="0 0 814 1000" fill="currentColor">
-                                        <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.8-157.5-127.8c-45-74.6-81.9-193.7-81.9-307.1 0-197.5 129-302 255.8-302 64.4 0 117.9 42.2 158.4 42.2 39.2 0 100.7-44.7 173.7-44.7 28 0 130.1 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                                    </svg>
+                                    {isAndroid ? (
+                                        <svg className="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.5-9.7L3.6 2.3zm10.9 10.9 2.6 2.6-11.8 6.7 9.2-9.3zm0-2.4L5.3 1.5l11.8 6.7-2.6 2.6zm5.5.4-2.3-1.3-2.9 3 2.9 3 2.3-1.3a1.5 1.5 0 0 0 0-2.4z" />
+                                        </svg>
+                                    ) : (
+                                        <svg className="w-5 h-5 text-primary" viewBox="0 0 814 1000" fill="currentColor">
+                                            <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.8-157.5-127.8c-45-74.6-81.9-193.7-81.9-307.1 0-197.5 129-302 255.8-302 64.4 0 117.9 42.2 158.4 42.2 39.2 0 100.7-44.7 173.7-44.7 28 0 130.1 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
+                                        </svg>
+                                    )}
                                 </div>
                                 <div className="flex-1 text-left">
                                     <p className="text-white font-semibold text-base leading-tight">Don&apos;t have the app?</p>
-                                    <p className="text-white/40 text-xs mt-0.5">Download free on the App Store</p>
+                                    <p className="text-white/40 text-xs mt-0.5">Download free on {isAndroid ? "Google Play" : "the App Store"}</p>
                                 </div>
                                 <ChevronRight className="w-5 h-5 text-white/20 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
                             </Link>

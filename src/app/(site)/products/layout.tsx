@@ -10,14 +10,14 @@ export const metadata: Metadata = {
     template: "%s | Phantom Track",
   },
   description:
-    "Shop Phantom Track: the Tracker Combo (GPS tracker + compression vest, $120) and the Phantom Vest ($35). Works with the free iOS app.",
+    "Shop Phantom Track: the Tracker Combo (GPS tracker + compression vest, $120) and the Phantom Vest ($35). Works with the free iOS and Android app.",
   alternates: { canonical: "/products" },
   openGraph: {
     type: "website",
     url: "/products",
     title: "Shop Phantom Track",
     description:
-      "The Tracker Combo (GPS tracker + compression vest, $120) and the Phantom Vest ($35). Works with the free iOS app.",
+      "The Tracker Combo (GPS tracker + compression vest, $120) and the Phantom Vest ($35). Works with the free iOS and Android app.",
     images: [{ url: "/Device_Web.png", width: 1200, height: 630, alt: "Phantom Track performance hardware" }],
   },
 };
